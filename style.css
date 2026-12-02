@@ -568,5 +568,5 @@ section.work{padding-top:clamp(18px,2.5vw,34px)}
    Only "Attention that pays." at the top keeps the italic. */
 h2 em,h3 em,.clip figcaption em{font-family:var(--sans);font-style:normal;font-weight:800;letter-spacing:inherit}
 
-/* top headline accent: DM Serif Display italic (James picked option C, 2026-12-02) */
-h1 em{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400;font-size:1em;letter-spacing:-.01em}
+/* top headline accent: Anton, tall film-poster capitals in gold (James picked D2, 2026-12-02) */
+h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;font-size:1.08em;letter-spacing:.01em;text-transform:uppercase;line-height:.92;margin-top:.08em}

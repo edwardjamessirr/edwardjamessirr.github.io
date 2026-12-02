@@ -235,16 +235,6 @@ h2{font-weight:700;font-size:clamp(34px,5vw,64px);letter-spacing:-.03em;line-hei
 .glow::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(340px circle at var(--gx,50%) var(--gy,50%),rgba(201,165,122,.12),transparent 65%);opacity:0;transition:opacity .4s}
 .glow:hover::before{opacity:1}
 
-/* ---------- process: timeline ---------- */
-.steps{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:1200px;margin:0 auto}
-.rail{position:absolute;left:21px;right:21px;top:21px;height:1px;background:var(--line)}
-.rail i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:0 50%;transition:transform 2.2s var(--ease) .2s}
-.steps.in .rail i{transform:scaleX(1)}
-.steps li{position:relative}
-.steps .n{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid var(--accent);border-radius:50%;background:var(--bg);font:500 13px var(--mono);color:var(--accent-2)}
-.steps h3{margin:22px 0 10px;font-size:19px;font-weight:700}
-.steps li p:not(.when){color:var(--ink-2);font-size:15px}
-
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center;max-width:1150px;margin:0 auto}
 .portrait img{width:100%;height:auto;border-radius:20px;border:1px solid rgba(168,134,95,.35);aspect-ratio:1/1;object-fit:cover;object-position:50% 40%;box-shadow:0 40px 80px -30px rgba(0,0,0,.85)}
@@ -254,21 +244,6 @@ h2{font-weight:700;font-size:clamp(34px,5vw,64px);letter-spacing:-.03em;line-hei
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips li{font:500 12px var(--mono);padding:.55em 1em;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);transition:border-color .3s,color .3s}
 .chips li:hover{border-color:var(--accent);color:var(--ink)}
-
-/* ---------- faq ---------- */
-.faq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,90px);align-items:start;max-width:1150px;margin:0 auto}
-section.faq{padding-block:clamp(72px,9vw,120px)}
-.faq .sec-head{text-align:left;margin:0;max-width:none}
-.faq-list{border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font-weight:600;font-size:18px;transition:color .3s}
-summary:hover{color:var(--accent-2)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--accent);font-weight:400;font-size:22px;line-height:1;transition:transform .5s var(--ease),background .3s,color .3s}
-details[open] summary::after{transform:rotate(45deg);background:var(--accent);color:#14100C}
-details p{color:var(--ink-2);padding:0 0 24px;max-width:680px}
-details[open] p{animation:faqIn .45s var(--ease)}
-@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}}
 
 /* ---------- contact ---------- */
 .final{text-align:center}
@@ -340,8 +315,6 @@ details[open] p{animation:faqIn .45s var(--ease)}
   .receipt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card.video-card{grid-column:1 / -1;grid-row:auto}
   .video-card .clip-media{max-width:360px;width:100%;margin:0 auto}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
-  .rail{display:none}
 }
 @media (max-width:860px){
   .links{display:none}
@@ -355,8 +328,6 @@ details[open] p{animation:faqIn .45s var(--ease)}
   .hv-wide .hv-cap{padding-left:calc(27% + 8px)}
   .hero-bg::after{background:radial-gradient(ellipse 85% 55% at 50% 32%,transparent 0,transparent 22%,rgba(14,11,8,.5) 45%,rgba(14,11,8,.9) 72%,var(--bg) 100%);box-shadow:inset 110px 0 80px -40px rgba(8,6,4,.9),inset -110px 0 80px -40px rgba(8,6,4,.9),inset 0 100px 80px -40px rgba(8,6,4,.9)}
   .about{grid-template-columns:1fr}
-  .faq{grid-template-columns:1fr}
-  .faq .sec-head{text-align:center}
   .portrait{max-width:340px;margin:0 auto}
   .contact-grid{grid-template-columns:1fr}
   .contact-card{min-height:0}
@@ -384,14 +355,6 @@ details[open] p{animation:faqIn .45s var(--ease)}
   .reel-grid .clip{flex:0 0 100%;scroll-snap-align:center}
   .dots{display:flex}
   .receipt-grid{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr;row-gap:0}
-  .steps li{padding:0 0 34px 62px}
-  .steps li:last-child{padding-bottom:0}
-  .steps li::before{content:'';position:absolute;left:21px;top:42px;bottom:0;width:1px;background:linear-gradient(var(--accent),var(--line))}
-  .steps li:last-child::before{display:none}
-  .steps .n{position:absolute;left:0;top:0}
-  .steps h3{margin-top:0;padding-top:9px}
-  summary{font-size:17px;padding:20px 0}
   .lb{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto auto;padding:64px 12px 18px}
   .lb-stage{grid-column:1 / -1}
   .lb-close{width:52px;height:52px;top:8px;right:8px}
@@ -411,10 +374,6 @@ details[open] p{animation:faqIn .45s var(--ease)}
   *{transition-duration:.01ms !important}
 }
 
-/* links inside FAQ answers */
-.faq-link{color:var(--accent-2);text-decoration:underline;text-decoration-color:rgba(201,165,122,.4);text-underline-offset:3px;transition:text-decoration-color .3s}
-.faq-link:hover{text-decoration-color:var(--accent-2)}
-
 /* ================= PHONE LAYOUT (2026-11-11) =================
    Phones get their own compact, app-like layout: less scrolling, swipe rows,
    and a DM bar within thumb reach. Nothing here touches the computer version. */
@@ -422,7 +381,6 @@ details[open] p{animation:faqIn .45s var(--ease)}
 @media (max-width:640px){
   /* tighter rhythm: sections were ~2x taller than they needed to be */
   section:not(.hero){padding:56px var(--gut)}
-  section.faq{padding-block:56px}
   .sec-head{margin-bottom:24px}
   .panel .sec-head{margin-bottom:22px}
   .kicker{margin-bottom:12px;font-size:11px}
@@ -466,11 +424,6 @@ details[open] p{animation:faqIn .45s var(--ease)}
   .snd.snd-big{bottom:10px;padding:.6em .8em;font-size:11.5px}
   .snd.snd-big svg{width:13px;height:13px}
 
-  /* process */
-  .steps li{padding:0 0 24px 58px}
-  .steps h3{font-size:17px;margin:0 0 6px}
-  .steps li p:not(.when){font-size:14px;line-height:1.5}
-
   /* about: smaller photo, tighter text */
   .about{gap:24px}
   .portrait{max-width:190px}
@@ -481,11 +434,6 @@ details[open] p{animation:faqIn .45s var(--ease)}
   .about-copy p:not(.kicker){font-size:15px;line-height:1.55;margin-bottom:10px}
   .chips{margin-top:14px;gap:6px}
   .chips li{font-size:11px;padding:.5em .85em}
-
-  /* faq */
-  summary{font-size:16px;padding:16px 0}
-  summary::after{width:30px;height:30px;font-size:20px}
-  details p{font-size:15px;padding-bottom:18px}
 
   /* contact: slim rows instead of three tall boxes */
   .contact-grid{gap:10px;margin-top:28px}
@@ -547,27 +495,6 @@ details[open] p{animation:faqIn .45s var(--ease)}
 }
 @media print{.side-vignette{display:none}}
 
-/* 1.8M+ total: counts up, then a quick blur-out and a bouncy pop back in with a soft gold glow */
-.big-land{display:inline-block;transform-origin:20% 70%;will-change:transform,filter,opacity}
-.big-land.landed{animation:bigLand .8s cubic-bezier(.22,1,.36,1) both}
-@keyframes bigLand{
-  0%{opacity:1;filter:blur(0);transform:scale(1);text-shadow:none}
-  16%{opacity:0;filter:blur(10px);transform:scale(.9)}
-  42%{opacity:1;filter:blur(1.5px);transform:scale(1.16);text-shadow:0 0 28px rgba(201,165,122,.75)}
-  62%{filter:blur(0);transform:scale(.96)}
-  80%{transform:scale(1.03);text-shadow:0 0 14px rgba(201,165,122,.35)}
-  100%{opacity:1;filter:blur(0);transform:scale(1);text-shadow:none}}
-@media (prefers-reduced-motion:reduce){.big-land.landed{animation:none}}
-
-/* ...and its card glows gold as the number lands, then settles back */
-.card.landed{animation:cardGlow 2s cubic-bezier(.22,1,.36,1) both}
-@keyframes cardGlow{
-  0%{border-color:var(--line);box-shadow:0 0 0 0 rgba(201,165,122,0)}
-  22%{border-color:rgba(214,180,136,1);box-shadow:0 0 0 1px rgba(214,180,136,.8),0 0 60px 10px rgba(201,165,122,.42),inset 0 0 60px rgba(201,165,122,.2)}
-  45%{border-color:rgba(214,180,136,.95);box-shadow:0 0 0 1px rgba(214,180,136,.6),0 0 52px 8px rgba(201,165,122,.34),inset 0 0 50px rgba(201,165,122,.16)}
-  100%{border-color:var(--line);box-shadow:0 0 0 0 rgba(201,165,122,0)}}
-@media (prefers-reduced-motion:reduce){.card.landed{animation:none}}
-
 /* back to top: a clear, tappable pill instead of small grey text */
 .foot{align-items:center}
 .foot .totop{display:inline-flex;align-items:center;gap:.55em;min-height:44px;padding:.65em 1.25em;border:1px solid var(--accent);border-radius:999px;background:rgba(168,134,95,.14);color:var(--ink);font-weight:600;font-size:14px;letter-spacing:.01em;transition:background .3s,color .3s,transform .4s var(--ease),border-color .3s}
@@ -599,3 +526,40 @@ video.fadein.ready{opacity:1}
   .contact-card:not(.primary):hover{border-color:var(--line)}
   .chips li:hover{border-color:var(--line);color:var(--ink-2)}
 }
+
+/* ================= COMPACT OPENING (2026-12-01) =================
+   No full-screen intro: a short headline block over the pool table,
+   then the long-form videos straight away. */
+.hero{min-height:0;justify-content:flex-start;text-align:center;padding:clamp(104px,9vw,128px) var(--gut) 28px}
+.hero-copy{position:relative;z-index:1;max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(36px,4.3vw,64px);margin:22px 0 20px}
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;margin-bottom:26px;font-size:14px;color:var(--ink-2)}
+.hero-stats span{padding:0 18px}
+.hero-stats span+span{border-left:1px solid var(--line)}
+.hero-stats b{color:var(--ink);font-weight:700;margin-right:.25em}
+.hero-copy>:nth-child(4){animation-delay:.26s}
+.hero-bg::after{background:radial-gradient(ellipse 62% 95% at 50% 42%,transparent 0,transparent 24%,rgba(14,11,8,.5) 52%,rgba(14,11,8,.9) 78%,var(--bg) 100%);box-shadow:inset 240px 0 170px -90px rgba(8,6,4,.9),inset -240px 0 170px -90px rgba(8,6,4,.9),inset 0 160px 140px -90px rgba(8,6,4,.9)}
+.hero::after{height:120px}
+section.work{padding-top:clamp(18px,2.5vw,34px)}
+.work .tabs{margin-bottom:26px}
+.work .panel .sec-head{margin-bottom:22px}
+.work .panel .lede{margin-top:0}
+@media (max-width:860px){
+  .hero{padding:104px var(--gut) 22px}
+  .hero-bg::after{background:radial-gradient(ellipse 90% 85% at 50% 40%,transparent 0,transparent 22%,rgba(14,11,8,.5) 50%,rgba(14,11,8,.9) 78%,var(--bg) 100%);box-shadow:inset 110px 0 80px -40px rgba(8,6,4,.9),inset -110px 0 80px -40px rgba(8,6,4,.9),inset 0 100px 80px -40px rgba(8,6,4,.9)}
+}
+@media (max-width:640px){
+  .hero{padding:88px var(--gut) 16px}
+  .hero h1{font-size:clamp(31px,8.6vw,40px);margin:16px 0 14px}
+  .badge{font-size:10.5px}
+  .hero-stats{flex-direction:column;gap:3px;margin-bottom:20px;font-size:13px}
+  .hero-stats span,.hero-stats span+span{padding:0;border:0}
+  section.work{padding-top:14px}
+  .work .tabs{margin-bottom:18px}
+  .work .panel .sec-head{margin-bottom:14px}
+}
+
+/* no pool table: the top sits on the same brown paper as the rest of the page */
+.hero::after{display:none}
+.paper{margin-top:0}
+.paper::after{background:radial-gradient(120% 60% at 50% 0%,rgba(168,134,95,.035),transparent 60%)}

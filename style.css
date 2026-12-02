@@ -563,3 +563,10 @@ section.work{padding-top:clamp(18px,2.5vw,34px)}
 .hero::after{display:none}
 .paper{margin-top:0}
 .paper::after{background:radial-gradient(120% 60% at 50% 0%,rgba(168,134,95,.035),transparent 60%)}
+
+/* headings after the first screen: no fancy italic, same clean font as the heading, a touch bolder (James, 2026-12-02).
+   Only "Attention that pays." at the top keeps the italic. */
+h2 em,h3 em,.clip figcaption em{font-family:var(--sans);font-style:normal;font-weight:800;letter-spacing:inherit}
+
+/* top headline accent: DM Serif Display italic (James picked option C, 2026-12-02) */
+h1 em{font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400;font-size:1em;letter-spacing:-.01em}

@@ -571,32 +571,10 @@ h2 em,h3 em,.clip figcaption em{font-family:var(--sans);font-style:normal;font-w
 /* top headline accent: Anton, tall film-poster capitals in gold (James picked D2, 2026-12-02) */
 h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;font-size:1.08em;letter-spacing:.01em;text-transform:uppercase;line-height:.92;margin-top:.08em}
 
-/* ================= PROCESS (back, 2026-12-02) ================= */
-.steps{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:1200px;margin:0 auto}
-.rail{position:absolute;left:21px;right:21px;top:21px;height:1px;background:var(--line)}
-.rail i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:0 50%;transition:transform 2.2s var(--ease) .2s}
-.steps.in .rail i{transform:scaleX(1)}
-.steps li{position:relative}
-.steps .n{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid var(--accent);border-radius:50%;background:var(--bg);font:500 13px var(--mono);color:var(--accent-2)}
-.steps h3{margin:22px 0 10px;font-size:19px;font-weight:700}
-.steps li p{color:var(--ink-2);font-size:15px}
-@media (max-width:980px){
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
-  .rail{display:none}
+
+/* desktop: sections closer together (James, 2026-12-02). Phones keep their own spacing. */
+@media (min-width:641px){
+  section:not(.hero){padding-block:clamp(64px,7vw,104px)}
+  section.work{padding-top:clamp(18px,2.5vw,34px)}
+  .sec-head{margin-bottom:34px}
 }
-@media (max-width:860px){
-  .steps{grid-template-columns:1fr;row-gap:0}
-  .steps li{padding:0 0 34px 62px}
-  .steps li:last-child{padding-bottom:0}
-  .steps li::before{content:'';position:absolute;left:21px;top:42px;bottom:0;width:1px;background:linear-gradient(var(--accent),var(--line))}
-  .steps li:last-child::before{display:none}
-  .steps .n{position:absolute;left:0;top:0}
-  .steps h3{margin-top:0;padding-top:9px}
-}
-@media (max-width:640px){
-  .steps li{padding:0 0 24px 58px}
-  .steps h3{font-size:17px;margin:0 0 6px}
-  .steps li p{font-size:14px;line-height:1.5}
-}
-.process .sec-head{max-width:1000px}
-@media (max-width:640px){.process h2 em{display:block}}

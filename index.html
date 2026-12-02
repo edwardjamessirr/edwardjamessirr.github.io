@@ -77,8 +77,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
-<!-- the one image worth fetching first: the big thumbnail on the first screen -->
-<link rel="preload" as="image" href="https://i.ytimg.com/vi_webp/gHMUC5wiWVQ/maxresdefault.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=38">
 </head>
@@ -138,22 +136,12 @@
 <section class="work" id="work">
   <div class="tabs" role="tablist" aria-label="Type of work">
     <span class="tab-pill" aria-hidden="true"></span>
-    <button role="tab" type="button" id="tab-long" data-tab="long" aria-controls="panel-long" aria-selected="true">Long-form <i>2</i></button>
-    <button role="tab" type="button" id="tab-short" data-tab="short" aria-controls="panel-short" aria-selected="false" tabindex="-1">Short-form <i>3</i></button>
+    <button role="tab" type="button" id="tab-short" data-tab="short" aria-controls="panel-short" aria-selected="true">Short-form <i>3</i></button>
+    <button role="tab" type="button" id="tab-long" data-tab="long" aria-controls="panel-long" aria-selected="false" tabindex="-1">Long-form <i>2</i></button>
     <button role="tab" type="button" id="tab-motion" data-tab="motion" aria-controls="panel-motion" aria-selected="false" tabindex="-1">Motion <i>2</i></button>
   </div>
 
-  <div class="panel" id="panel-long" role="tabpanel" aria-labelledby="tab-long">
-    <header class="sec-head"><p class="lede">YouTube vlogs for a 40K-subscriber travel and dating channel. Story first, pacing that holds, 9–12 minutes that feel short.</p></header>
-    <p class="channel"><span class="ch-dot"></span>Kyrikouts <span>· 40K subscribers on YouTube</span></p>
-    <div class="yt-grid">
-      <figure class="yt" data-id="gHMUC5wiWVQ" data-title="The Girls In Greece Are…" data-meta="368K views"><button class="yt-play" type="button" aria-label="Play The Girls In Greece Are…"><img src="https://i.ytimg.com/vi_webp/gHMUC5wiWVQ/maxresdefault.webp" alt="Thumbnail for “The Girls In Greece Are…”: a curly-haired man hugged by a smiling blonde woman on a city street at night" width="1280" height="720" fetchpriority="high" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><span class="yt-len">12:02</span></button><figcaption><b>The Girls In Greece Are…</b><span>368K views</span></figcaption></figure>
-      <figure class="yt" data-id="cACDDoXL3iA" data-title="Finding My Wife In Brazil Carnival" data-meta="220K views"><button class="yt-play" type="button" aria-label="Play Finding My Wife In Brazil Carnival"><img src="https://i.ytimg.com/vi/cACDDoXL3iA/hqdefault.jpg" alt="Thumbnail for “Finding My Wife In Brazil Carnival”: a man in a cap kissing a woman in a crowded carnival street party" width="480" height="360" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><span class="yt-len">11:18</span></button><figcaption><b>Finding My Wife In Brazil Carnival</b><span>220K views</span></figcaption></figure>
-    </div>
-    <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
-  </div>
-
-  <div class="panel" id="panel-short" role="tabpanel" aria-labelledby="tab-short" hidden>
+  <div class="panel" id="panel-short" role="tabpanel" aria-labelledby="tab-short">
     <header class="sec-head"><p class="lede">Vertical reels for the same creator's Instagram: hooks in the first second, captions that land, cut for retention.</p></header>
     <div class="reel-grid">
       <figure class="clip tall" data-src="video/reel-br21.mp4" data-poster="img/poster-reel-br21-opt.jpg" data-title="Picks up a mom while acting deaf" data-meta="166K+ views"><div class="clip-media"><video class="auto" src="video/reel-br21.mp4" data-poster-late="img/poster-reel-br21-opt.jpg" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none"></video><button class="expand" type="button" aria-label="Open full screen"><svg><use href="#i-expand"/></svg></button><button class="snd" type="button" aria-label="Unmute" aria-pressed="false"><span class="snd-off"><svg><use href="#i-mute"/></svg></span><span class="snd-on"><svg><use href="#i-sound"/></svg></span></button></div><figcaption><b>Picks up a mom while acting deaf</b><span>166K+ views</span></figcaption></figure>
@@ -161,6 +149,16 @@
       <figure class="clip tall" data-src="video/reel-br40.mp4" data-poster="img/poster-reel-br40-opt.jpg" data-title="Kisses 4 girls in just 7 minutes" data-meta="83.8K+ views"><div class="clip-media"><video class="auto" src="video/reel-br40.mp4" data-poster-late="img/poster-reel-br40-opt.jpg" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none"></video><button class="expand" type="button" aria-label="Open full screen"><svg><use href="#i-expand"/></svg></button><button class="snd" type="button" aria-label="Unmute" aria-pressed="false"><span class="snd-off"><svg><use href="#i-mute"/></svg></span><span class="snd-on"><svg><use href="#i-sound"/></svg></span></button></div><figcaption><b>Kisses 4 girls in just 7 minutes</b><span>83.8K+ views</span></figcaption></figure>
     </div>
     <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </div>
+
+  <div class="panel" id="panel-long" role="tabpanel" aria-labelledby="tab-long" hidden>
+    <header class="sec-head"><p class="lede">YouTube vlogs for a 40K-subscriber travel and dating channel. Story first, pacing that holds, 9–12 minutes that feel short.</p></header>
+    <p class="channel"><span class="ch-dot"></span>Kyrikouts <span>· 40K subscribers on YouTube</span></p>
+    <div class="yt-grid">
+      <figure class="yt" data-id="gHMUC5wiWVQ" data-title="The Girls In Greece Are…" data-meta="368K views"><button class="yt-play" type="button" aria-label="Play The Girls In Greece Are…"><img src="https://i.ytimg.com/vi_webp/gHMUC5wiWVQ/maxresdefault.webp" alt="Thumbnail for “The Girls In Greece Are…”: a curly-haired man hugged by a smiling blonde woman on a city street at night" width="1280" height="720" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><span class="yt-len">12:02</span></button><figcaption><b>The Girls In Greece Are…</b><span>368K views</span></figcaption></figure>
+      <figure class="yt" data-id="cACDDoXL3iA" data-title="Finding My Wife In Brazil Carnival" data-meta="220K views"><button class="yt-play" type="button" aria-label="Play Finding My Wife In Brazil Carnival"><img src="https://i.ytimg.com/vi/cACDDoXL3iA/hqdefault.jpg" alt="Thumbnail for “Finding My Wife In Brazil Carnival”: a man in a cap kissing a woman in a crowded carnival street party" width="480" height="360" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><span class="yt-len">11:18</span></button><figcaption><b>Finding My Wife In Brazil Carnival</b><span>220K views</span></figcaption></figure>
+    </div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
   </div>
 
   <div class="panel" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" hidden>

@@ -76,7 +76,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
 <!-- icons, drawn once and reused -->
@@ -430,7 +430,9 @@
   /* copy the email address */
   $$('.copy').forEach(b=>b.addEventListener('click',()=>{
     const done=()=>{b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1800)};
-    if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy).then(done,()=>{});
+    /* backup for browsers that block the clipboard (e.g. in-app browsers in X / Instagram) */
+    const fallback=()=>{const t=document.createElement('textarea');t.value=b.dataset.copy;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();if(ok)done();else{b.textContent='Tap & hold the email';setTimeout(()=>{b.textContent='Copy'},2200)}};
+    if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(b.dataset.copy).then(done,fallback);else fallback();
   }));
   if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
     /* soft glow that follows the cursor on cards */

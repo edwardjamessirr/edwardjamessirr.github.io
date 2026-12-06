@@ -602,3 +602,22 @@ h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;fo
   .yt,.clip[data-src] .clip-media{transition:transform .45s var(--ease)}
   .yt:hover,.clip[data-src]:hover .clip-media{transform:scale(1.03);border-color:var(--line)}
 }
+
+/* Motion: bigger clips on computers, same slight grow on hover as the other videos (James, 2026-12-06) */
+@media (min-width:861px){
+  .side-row{max-width:1320px;gap:24px}
+}
+@media (hover:hover) and (pointer:fine){
+  .side-row .clip-media{transition:transform .45s var(--ease)}
+  .side-row .clip:hover .clip-media{transform:scale(1.03)}
+}
+
+/* contact boxes smaller on computers (James, 2026-12-06). Phones keep their slim rows. */
+@media (min-width:861px){
+  .contact-grid{max-width:900px;gap:14px;margin-top:36px}
+  .contact-card{min-height:128px;padding:18px 20px;border-radius:16px}
+  .contact-card .ico{width:36px;height:36px}
+  .contact-card .ico svg{width:17px;height:17px}
+  .contact-card b{margin-top:14px;font-size:17px}
+  .contact-card .sub{font-size:13px}
+}

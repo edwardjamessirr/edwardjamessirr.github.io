@@ -593,3 +593,6 @@ h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;fo
 .tab-pill,.pill{transition:opacity .2s}
 .tabs button,.tabs button i,.links a{transition:none}
 .rv.now{opacity:1;animation:none}
+
+/* number cards + testimonial: no hover glow or border change; contact cards keep theirs (James, 2026-12-05) */
+.receipts .card,.receipts .card:hover{border-color:var(--line);transition:none}

@@ -588,3 +588,8 @@ h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;fo
 .hero h1.one{font-size:clamp(38px,4.6vw,72px);letter-spacing:-.035em;margin:22px 0 8px}
 .hero h1.one em{font-family:var(--sans);font-style:normal;font-weight:800;text-transform:none;font-size:1em;letter-spacing:inherit;line-height:inherit;margin-top:0}
 @media (max-width:640px){.hero h1.one{font-size:clamp(32px,9vw,42px);margin:16px 0 6px}}
+
+/* instant tabs and top menu: no sliding highlight, no fade-in when switching (James, 2026-12-05) */
+.tab-pill,.pill{transition:opacity .2s}
+.tabs button,.tabs button i,.links a{transition:none}
+.rv.now{opacity:1;animation:none}

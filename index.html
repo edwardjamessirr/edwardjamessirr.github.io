@@ -76,7 +76,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=44">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body>
 <!-- icons, drawn once and reused -->
@@ -346,6 +346,8 @@
     const t=tabs.find(b=>b.dataset.tab===name);if(!t)return;
     $$('video[data-poster-late]',$('#'+t.getAttribute('aria-controls'))).forEach(latePoster);
     tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});
+    /* switch instantly: the new tab's videos and text appear at once, no fade-in (James, 2026-12-05) */
+    $$('.rv',$('#'+t.getAttribute('aria-controls'))).forEach(el=>el.classList.add('in','now'));
     movePill(tabPill,t);if(focus)t.focus();
     muteAll();requestAnimationFrame(check);
   }

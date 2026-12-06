@@ -596,3 +596,9 @@ h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;fo
 
 /* number cards + testimonial: no hover glow or border change; contact cards keep theirs (James, 2026-12-05) */
 .receipts .card,.receipts .card:hover{border-color:var(--line);transition:none}
+
+/* videos: on a computer, the whole box grows a touch on hover (no lift, no gold border) (James, 2026-12-06) */
+@media (hover:hover) and (pointer:fine){
+  .yt,.clip[data-src] .clip-media{transition:transform .45s var(--ease)}
+  .yt:hover,.clip[data-src]:hover .clip-media{transform:scale(1.03);border-color:var(--line)}
+}

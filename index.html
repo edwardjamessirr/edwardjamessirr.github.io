@@ -76,7 +76,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 <!-- icons, drawn once and reused -->
@@ -194,7 +194,7 @@
 
 
 <section class="final" id="contact">
-  <h2>Let's make your next video <em>hold attention.</em></h2>
+  <h2>Get in touch</h2>
   <div class="contact-grid">
     <a class="contact-card primary" href="https://wa.me/526651660117" target="_blank" rel="noopener"><span class="ico"><svg><use href="#i-chat"/></svg></span><b>DM me on WhatsApp <span class="arr">↗</span></b><span class="sub">Replies within a day</span></a>
     <div class="contact-wrap">
@@ -435,17 +435,6 @@
   if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
     /* soft glow that follows the cursor on cards */
     $$('.glow').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--gx',e.clientX-r.left+'px');c.style.setProperty('--gy',e.clientY-r.top+'px')}));
-    /* a round "Play" cursor over anything that opens a video */
-    const cur=document.createElement('div');cur.className='cursor';cur.setAttribute('aria-hidden','true');cur.innerHTML='<span>Play</span>';document.body.appendChild(cur);document.body.classList.add('has-cursor');
-    let cx=0,cy=0,px=0,py=0,curOn=false,raf=0;
-    const loop=()=>{cx+=(px-cx)*.22;cy+=(py-cy)*.22;cur.style.transform='translate('+cx+'px,'+cy+'px)';raf=(curOn||Math.abs(px-cx)+Math.abs(py-cy)>.5)?requestAnimationFrame(loop):0};
-    const setCur=on=>{curOn=on;cur.classList.toggle('on',on)};
-    hideCursor=()=>setCur(false);
-    addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;const t=e.target.closest?e.target:null;
-      const on=!!t&&!lbOpen&&!!t.closest('.hv,.yt-play,.clip[data-src] .clip-media')&&!t.closest('.snd,.expand');
-      if(on&&!curOn){cx=px;cy=py}setCur(on);if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
-    addEventListener('scroll',hideCursor,{passive:true});
-    document.documentElement.addEventListener('pointerleave',hideCursor);
   }
 
   function layout(){movePill(tabPill,tabs.find(b=>b.getAttribute('aria-selected')==='true'));if(current!=null)movePill(pill,navLinks[current]);onScroll()}

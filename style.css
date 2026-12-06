@@ -583,3 +583,8 @@ h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;fo
 .hero h1.one{font-size:clamp(44px,6vw,96px);margin:20px 0 6px;letter-spacing:0}
 .hero h1.one em{font-size:1em;margin-top:0;line-height:.95}
 @media (max-width:640px){.hero h1.one{font-size:clamp(34px,10.4vw,48px);margin:14px 0 4px}}
+
+/* headline back to the clean site font: Manrope bold, "hold attention." in gold like the other headings (James, 2026-12-05; Anton felt too heavy) */
+.hero h1.one{font-size:clamp(38px,4.6vw,72px);letter-spacing:-.035em;margin:22px 0 8px}
+.hero h1.one em{font-family:var(--sans);font-style:normal;font-weight:800;text-transform:none;font-size:1em;letter-spacing:inherit;line-height:inherit;margin-top:0}
+@media (max-width:640px){.hero h1.one{font-size:clamp(32px,9vw,42px);margin:16px 0 6px}}

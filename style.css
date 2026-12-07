@@ -696,3 +696,28 @@ h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;fo
   .final .big-btn{font-size:17px;padding:17px 26px}
   .final .ct-alt{flex-direction:column;gap:12px}
 }
+
+/* ================= RECEIPTS, OPTION B (James, 2026-12-06): no boxes, 2x2 numbers split by thin lines ================= */
+.receipt-grid.lines{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;max-width:1200px;margin:0 auto;align-items:stretch}
+.receipt-grid.lines .card.video-card{grid-column:auto;grid-row:auto;min-height:0}
+.r-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);align-content:center}
+.r-stat{padding:30px 28px 30px 0;border-bottom:1px solid var(--line)}
+.r-stat:nth-child(odd){border-right:1px solid var(--line)}
+.r-stat:nth-child(even){padding-left:28px}
+.r-stat .big{font-weight:800;font-size:clamp(48px,5.6vw,80px);letter-spacing:-.04em;line-height:1;color:var(--ink);margin-bottom:14px;font-variant-numeric:tabular-nums}
+.r-stat p:not(.big):not(.meta){color:var(--ink-2);font-size:15px;line-height:1.45;max-width:300px}
+.r-stat .meta{margin-top:10px}
+@media (min-width:981px){
+  .receipt-grid.lines .video-card .clip-media{position:relative;flex:1;min-height:400px}
+  .receipt-grid.lines .video-card video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-height:none;object-fit:cover;object-position:50% 30%}
+}
+@media (max-width:980px){
+  .receipt-grid.lines{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:640px){
+  .r-stat{padding:20px 12px 20px 0}
+  .r-stat:nth-child(even){padding-left:12px}
+  .r-stat .big{font-size:34px;margin-bottom:8px}
+  .r-stat p:not(.big):not(.meta){font-size:13px}
+  .r-stat .meta{font-size:9px}
+}

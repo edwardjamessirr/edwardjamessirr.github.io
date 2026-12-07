@@ -621,3 +621,78 @@ h1 em{font-family:'Anton',Impact,sans-serif;font-style:normal;font-weight:400;fo
   .contact-card b{margin-top:14px;font-size:17px}
   .contact-card .sub{font-size:13px}
 }
+
+/* view counts under the videos: bolder and a bit bigger (James, 2026-12-06) */
+.reel-grid figcaption span,.yt figcaption span{font-weight:800;font-size:16px;letter-spacing:-.01em}
+.reel-grid figcaption{margin-top:12px}
+@media (max-width:640px){
+  .reel-grid figcaption span,.yt figcaption span{font-size:15px}
+}
+
+/* ================= RECEIPTS, OPTION A (James, 2026-12-06) =================
+   1.8M+ leads in one big gold box; 704K+, 580K+, 368K sit smaller underneath; testimonial on the right. */
+.receipt-grid.lead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;max-width:1200px;margin:0 auto}
+.receipt-grid.lead .r-left{display:grid;grid-template-rows:auto auto;gap:16px;min-width:0}
+.receipt-grid.lead .r-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.receipt-grid.lead .card.video-card{grid-column:auto;grid-row:auto;min-height:0}
+.receipts .card.r-hero,.receipts .card.r-hero:hover{display:flex;flex-direction:column;justify-content:center;padding:34px 34px 30px;border-color:rgba(168,134,95,.45);background:linear-gradient(135deg,rgba(168,134,95,.16),rgba(23,18,14,.92) 60%)}
+.r-hero .big{font-size:clamp(64px,8vw,120px);color:var(--accent-2);margin-bottom:16px}
+.r-hero p:not(.big):not(.meta){font-size:18px;color:var(--ink);max-width:520px}
+.r-row .card{padding:20px}
+.r-row .card .big{font-size:clamp(32px,3vw,44px);margin-bottom:10px}
+.r-row .card p:not(.big):not(.meta){font-size:14px;line-height:1.45}
+@media (max-width:980px){
+  .receipt-grid.lead{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .receipt-grid.lead{grid-template-columns:1fr;gap:10px}
+  .receipt-grid.lead .r-left{gap:10px}
+  .receipt-grid.lead .r-row{gap:8px}
+  .receipts .card.r-hero,.receipts .card.r-hero:hover{padding:22px 20px}
+  .r-hero .big{font-size:52px;margin-bottom:10px}
+  .r-hero p:not(.big):not(.meta){font-size:15px}
+  .r-row .card{padding:12px}
+  .r-row .card .big{font-size:23px;margin-bottom:6px;letter-spacing:-.03em}
+  .r-row .card p:not(.big):not(.meta){font-size:11.5px;line-height:1.4}
+  .r-row .card .meta{display:none}
+}
+/* Option A: testimonial fits the height of the numbers instead of stretching them */
+@media (min-width:981px){
+  .receipt-grid.lead .r-left{grid-template-rows:1fr auto}
+  .receipt-grid.lead .video-card .clip-media{position:relative;flex:1;min-height:400px}
+  .receipt-grid.lead .video-card video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-height:none;object-fit:cover;object-position:50% 30%}
+}
+
+/* ================= ABOUT A + CONTACT A (James, 2026-12-06) ================= */
+.about.short{grid-template-columns:340px minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center;max-width:1050px}
+.about.short .portrait{max-width:none;margin:0}
+.about.short .portrait figcaption{display:none}
+.about.short h2{margin-bottom:14px}
+.about.short .lead{font-size:18px;color:var(--ink);line-height:1.5;margin-bottom:22px;max-width:640px}
+.about.short .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
+.about.short .facts div{padding:16px 16px 16px 0}
+.about.short .facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.about.short .facts b{display:block;font-weight:800;font-size:26px;letter-spacing:-.02em}
+.about.short .facts span{font-size:13px;color:var(--ink-2)}
+.final .ct-sub{color:var(--ink-2);margin:12px 0 28px}
+.final .big-btn{display:inline-flex;align-items:center;gap:14px;padding:20px 34px;border-radius:999px;background:var(--accent);color:#14100C;font-weight:800;font-size:20px;box-shadow:0 24px 60px -24px rgba(168,134,95,.7);transition:background .3s}
+.final .big-btn:hover{background:var(--accent-2)}
+.final .big-btn svg{width:22px;height:22px}
+.final .ct-alt{margin-top:22px;display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;font-size:15px;color:var(--ink-2)}
+.final .ct-alt a{color:var(--ink);border-bottom:1px solid var(--line-2);padding-bottom:2px}
+.final .ct-alt a:hover{border-color:var(--accent)}
+.final .ct-alt .copy{position:static;transform:none;margin-left:8px;font-size:10px;padding:.4em .85em;vertical-align:middle}
+@media (max-width:860px){
+  .about.short{grid-template-columns:1fr;gap:24px}
+  .about.short .portrait{max-width:300px}
+}
+@media (max-width:640px){
+  .about.short .portrait{max-width:240px}
+  .about.short .lead{font-size:15.5px}
+  .about.short .facts b{font-size:20px}
+  .about.short .facts span{font-size:11.5px}
+  .about.short .facts div{padding:12px 8px 12px 0}
+  .about.short .facts div+div{padding-left:10px}
+  .final .big-btn{font-size:17px;padding:17px 26px}
+  .final .ct-alt{flex-direction:column;gap:12px}
+}
